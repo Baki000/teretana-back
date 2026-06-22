@@ -1,6 +1,45 @@
 @Teretana.API_HostAddress = http://localhost:5224
+@token = your-jwt-token-here
 
-GET {{Teretana.API_HostAddress}}/weatherforecast/
-Accept: application/json
+### Register
+POST {{Teretana.API_HostAddress}}/api/auth/register
+Content-Type: application/json
 
-###
+{
+  "username": "testuser",
+  "email": "test@example.com",
+  "password": "Test123!"
+}
+
+### Login
+# @name login
+POST {{Teretana.API_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "Test123!"
+}
+
+### Create workout
+POST {{Teretana.API_HostAddress}}/api/workouts
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "exerciseType": 1,
+  "duration": 45,
+  "caloriesBurned": 350,
+  "difficulty": 7,
+  "fatigue": 6,
+  "notes": "Dobar cardio trening",
+  "workoutDate": "2026-06-22T18:30:00"
+}
+
+### Get all workouts
+GET {{Teretana.API_HostAddress}}/api/workouts
+Authorization: Bearer {{token}}
+
+### Get monthly progress
+GET {{Teretana.API_HostAddress}}/api/progress/monthly?year=2026&month=6
+Authorization: Bearer {{token}}

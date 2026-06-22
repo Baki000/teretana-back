@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
-using BCrypt.Net;
 using Teretana.Application.DTO;
+using Teretana.Application.Exceptions;
 using Teretana.Application.Interfaces;
 using Teretana.Domain.Models;
 
@@ -37,8 +37,7 @@ namespace Teretana.Application.Services
 
             if (existingUser != null)
             {
-                throw new Exception(
-                    "User already exists");
+                throw new AppException("User already exists");
             }
 
 
@@ -57,15 +56,18 @@ namespace Teretana.Application.Services
 
             await _userRepository.AddAsync(user);
 
+            var savedUser =
+                await _userRepository.GetByEmailAsync(request.Email)
+                ?? user;
 
             return new AuthResponseDto
             {
                 Token =
-                    _tokenService.GenerateToken(user),
+                    _tokenService.GenerateToken(savedUser),
 
-                Username = user.Username,
+                Username = savedUser.Username,
 
-                Role = user.Role
+                Role = savedUser.Role
             };
         }
 
@@ -83,8 +85,8 @@ namespace Teretana.Application.Services
 
             if (user == null)
             {
-                throw new Exception(
-                    "Invalid credentials");
+                throw new AppException(
+                    "Invalid credentials", 401);
             }
 
 
@@ -98,8 +100,8 @@ namespace Teretana.Application.Services
 
             if (!passwordValid)
             {
-                throw new Exception(
-                    "Invalid credentials");
+                throw new AppException(
+                    "Invalid credentials", 401);
             }
 
 

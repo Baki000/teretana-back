@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
@@ -22,6 +22,10 @@ public class TokenService : ITokenService
     {
         var claims = new List<Claim>
         {
+            new Claim(
+                JwtRegisteredClaimNames.Sub,
+                user.Id.ToString()),
+
             new Claim(
                 ClaimTypes.NameIdentifier,
                 user.Id.ToString()),
